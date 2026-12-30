@@ -17,7 +17,7 @@ env:
 jobs:
   # use a single runner for these sequential steps
   check_status:
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-latest
     name: Check status to decide whether to build
     permissions:
       contents: write
@@ -184,7 +184,7 @@ jobs:
   cancel_when_no_build:
     needs: check_status
     name: Cancel run when there is nothing to build
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-latest
     permissions:
       actions: write
     if: |
@@ -209,7 +209,7 @@ jobs:
   build:
     name: Build
     needs: [check_status]
-    runs-on: xcode-27
+    runs-on: depot-macos-27
     permissions:
       contents: write
     outputs:
